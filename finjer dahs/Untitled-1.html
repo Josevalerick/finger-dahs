@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReflexTrainer PRO - Pip-Boy Edition</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="pipboy-nav">
+        <button class="nav-tab activo" onclick="cambiarModo('inicio')">🏠 STAT</button>
+        <button class="nav-tab" onclick="cambiarModo('entrenamiento')">🏋️ DATA</button>
+        <button class="nav-tab" onclick="cambiarModo('arcade')">🕹️ ARCADE</button>
+        <button class="nav-tab" onclick="cambiarModo('radio')">📻 RADIO</button>
+    </div>
+
+    <div class="container">
+        
+        <div id="pantalla-inicio">
+            <button class="btn-fullscreen" onclick="toggleFullscreen()">[ MODO FULLSCREEN ]</button>
+            <h1>ReflexTrainer <span class="badge">v3.5</span></h1>
+            <p class="subtitulo">SISTEMA DE PREPARACIÓN DE REFLEJOS EN EL YERMO. SELECCIONE UN PROTOCOLO EN EL MENÚ SUPERIOR.</p>
+            <div class="opciones-inicio" style="display: flex; gap: 15px; justify-content: center;">
+                <button class="btn-principal" onclick="cambiarModo('entrenamiento')">🏋️ MODO ENTRENAMIENTO</button>
+                <button class="btn-principal" onclick="cambiarModo('arcade')">🕹️ PROTOCOLO ARCADE</button>
+            </div>
+        </div>
+
+        <div id="modo-entrenamiento" class="oculto">
+            <h1 class="titulo-modo">> CALIBRACIÓN DATA_</h1>
+            <p class="subtitulo-modo">Entrenamiento libre de respuesta motriz sin riesgo biológico.</p>
+            
+            <div class="record-panel">
+                <div>🎯 ESTÍMULOS LANZADOS: <span id="contador-estimulos" class="resaltado">0</span></div>
+                <div>🏆 MÁXIMO RENDIMIENTO: <span id="record-maximo" class="resaltado">0 aciertos</span></div>
+            </div>
+            
+            <div class="controles">
+                <div class="control-velocidad">
+                    <label for="tiempo-cambio">INTERVALO BASE (SEG):</label>
+                    <input type="number" id="tiempo-cambio" value="2.5" min="0.5" max="5" step="0.5">
+                </div>
+                
+                <div class="panel-opciones">
+                    <h3>MODIFICADORES DE MATRIZ</h3>
+                    <div class="grid-opciones">
+                        <div class="opcion-switch">
+                            <span>⏱️ RITMO IMPREDECIBLE</span>
+                            <label class="switch"><input type="checkbox" id="chk-impredecible"><span class="slider"></span></label>
+                        </div>
+                        <div class="opcion-switch">
+                            <span>🔊 COMANDOS POR VOZ</span>
+                            <label class="switch"><input type="checkbox" id="chk-voz"><span class="slider"></span></label>
+                        </div>
+                        <div class="opcion-switch">
+                            <span>⚡ SUTILEZA FINTA (20%)</span>
+                            <label class="switch"><input type="checkbox" id="chk-fintas"><span class="slider"></span></label>
+                        </div>
+                        <div class="opcion-switch">
+                            <span>📻 ESTÁTICA (SOLO AUDIO)</span>
+                            <label class="switch"><input type="checkbox" id="chk-estatica"><span class="slider"></span></label>
+                        </div>
+                        <div class="opcion-switch">
+                            <span>💀 MODO SUPERMUTANTE</span>
+                            <label class="switch"><input type="checkbox" id="chk-supermutante"><span class="slider"></span></label>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="btnIniciar" onclick="iniciarEntrenamiento()">[ INICIAR RÁFAGA ]</button>
+                <button id="btnDetener" class="btn-peligro oculto" onclick="detenerEntrenamiento()">🚨 ABORTAR Y REGISTRAR</button>
+            </div>
+
+            <div id="pantalla" class="pantalla-flash">
+                <div id="display" class="contador">LISTO</div>
+            </div>
+        </div>
+
+        <div id="modo-arcade" class="oculto">
+            <h1 class="titulo-modo">> PROTOCOLO ARCADE_</h1>
+            <p class="subtitulo-modo">Atención: El fallo en las directrices provocará trauma biomecánico severo.</p>
+            
+            <div class="record-panel" style="display: flex; justify-content: space-between;">
+                <div>🎯 RONDAS SUPERADAS: <span id="arcade-puntos" class="resaltado">0</span></div>
+                <div>🏆 RÉCORD ARCADE: <span id="arcade-record" class="resaltado">0</span></div>
+            </div>
+
+            <div class="controles">
+                <button id="btnIniciarArcade" onclick="iniciarJuegoArcade()">[ ENTRAR EN COMBATE ]</button>
+                <button id="btnDetenerArcade" class="btn-peligro oculto" onclick="detenerJuegoArcade()">🚨 RETIRADA ESTRATÉGICA</button>
+            </div>
+
+            <div class="zona-arcade-layout">
+                <div id="pantalla-arcade" class="pantalla-flash">
+                    <div id="display-arcade" class="contador">SISTEMA LISTO</div>
+                </div>
+
+                <div class="monitor-salud-bunker">
+                    <div class="titulo-subseccion">> ESTADO VITAL_</div>
+                    <pre id="vault-boy-status" class="ascii-personaje">
+   (o.o)  
+   / | \  
+    / \   
+                    </pre>
+                    <div id="registro-mutilaciones" class="alerta-mutilacion">SISTEMA INTEGRAL ÓPTIMO</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="modo-radio" class="oculto">
+            <h1 class="titulo-modo">> DIAL DE FRECUENCIA_</h1>
+            <p class="subtitulo-modo">Sintonizador de señales de onda corta supervivientes.</p>
+            
+            <div class="radio-display">
+                <div class="dial-info">
+                    <span id="radio-dial">OFF</span>
+                    <p id="radio-estacion">SISTEMA DE AUDIO EN REPOSO</p>
+                </div>
+                <div class="radio-onda-box" id="onda-box">
+                    <div class="linea-onda"></div>
+                </div>
+            </div>
+
+            <div class="lista-emisoras">
+                <button class="btn-emisora" onclick="sintonizarEstacion('diamond')">[ 98.7 D.C. RADIO ]</button>
+                <button class="btn-emisora" onclick="sintonizarEstacion('enclave')">[ 101.3 RADIO ENCLAVE ]</button>
+                <button class="btn-emisora" onclick="sintonizarEstacion('morse')">[ 88.1 SOS MILITAR ]</button>
+                <button class="btn-emisora btn-peligro" onclick="apagarRadio()">[ DESCONECTAR RECEPTOR ]</button>
+            </div>
+        </div>
+
+        <div id="pipboy-modal" class="modal-oculto">
+            <div class="modal-contenido">
+                <h2 id="modal-titulo">> REPORTE ROBCO_</h2>
+                <p id="modal-texto">TEXTO DE MENSAJE</p>
+                <div id="modal-entrada-zona" class="oculto">
+                    <label for="modal-input">INGRESAR UNIDADES:</label>
+                    <input type="number" id="modal-input" min="0" value="0">
+                </div>
+                <div class="modal-botones">
+                    <button id="btn-modal-aceptar" onclick="aceptarModal()">[ CONFIRMAR ]</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <audio id="pipboy-audio-player" crossorigin="anonymous"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

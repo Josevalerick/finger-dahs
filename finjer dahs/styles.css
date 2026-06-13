@@ -1,0 +1,375 @@
+/* ==========================================================================
+   PALETA DE COLORES PIP-BOY (ROBCO INDUSTRIES)
+   ========================================================================== */
+:root {
+    --green-pip: #00ff66;
+    --green-glow: rgba(0, 255, 102, 0.25);
+    --green-dark: #002208;
+    --bg-terminal: #051107;
+    --scanline-color: rgba(0, 34, 8, 0.25);
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden; /* Evita barras de desplazamiento molestas */
+    background-color: #020703;
+    font-family: 'Courier New', Courier, monospace; /* Tipografía retro-militar */
+    color: var(--green-pip);
+}
+
+.oculto { display: none !important; }
+
+/* ==========================================================================
+   EFECTO PANTALLA CRT: CURVATURA, LÍNEAS DE ESCANEO Y PARPADEO
+   ========================================================================== */
+body::before {
+    content: " "; 
+    display: block; 
+    position: fixed; 
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(var(--scanline-color) 50%, rgba(0, 0, 0, 0.3) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.04));
+    z-index: 9999; 
+    background-size: 100% 4px, 6px 100%; 
+    pointer-events: none;
+}
+
+body::after {
+    content: " "; 
+    display: block; 
+    position: fixed; 
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: radial-gradient(circle, rgba(0,0,0,0) 55%, rgba(0,0,0,0.85) 100%);
+    z-index: 10000; 
+    pointer-events: none;
+}
+
+@keyframes crt-flicker {
+    0% { opacity: 0.985; } 
+    50% { opacity: 1; } 
+    100% { opacity: 0.99; }
+}
+
+/* ==========================================================================
+   BARRA DE NAVEGACIÓN SUPERIOR (PESTAÑAS PIP-BOY)
+   ========================================================================== */
+.pipboy-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100vw;
+    padding: 5px 20px;
+    box-sizing: border-box;
+    background-color: #051107;
+    border-bottom: 2px solid var(--green-pip);
+    box-shadow: 0 4px 10px rgba(0, 255, 102, 0.15);
+}
+
+.nav-tab {
+    background: transparent;
+    color: rgba(0, 255, 102, 0.5);
+    border: none;
+    box-shadow: none;
+    padding: 8px 16px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-family: 'Courier New', monospace;
+    transition: all 0.2s steps(4); /* Transición segmentada retro */
+    width: auto;
+    border-radius: 4px 4px 0 0;
+}
+
+.nav-tab:hover:not(.deshabilitado) {
+    color: var(--green-pip);
+    text-shadow: 0 0 8px var(--green-pip);
+    background: rgba(0, 255, 102, 0.05);
+}
+
+.nav-tab.activo {
+    color: var(--bg-terminal) !important;
+    background-color: var(--green-pip);
+    text-shadow: none !important;
+}
+
+.nav-tab.deshabilitado {
+    color: #003311 !important;
+    cursor: not-allowed;
+    text-shadow: none;
+}
+
+.btn-fullscreen {
+    background: transparent;
+    border: 1px solid var(--green-pip);
+    color: var(--green-pip);
+    font-family: inherit;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+}
+
+.btn-fullscreen:hover {
+    background-color: var(--green-pip);
+    color: #051107;
+    box-shadow: 0 0 10px var(--green-glow);
+}
+
+/* ==========================================================================
+   CONTENEDOR PANTALLA CRT
+   ========================================================================== */
+.container {
+    text-align: center;
+    background-color: var(--bg-terminal);
+    padding: 35px 25px;
+    border: 3px solid var(--green-pip);
+    box-shadow: 0 0 25px var(--green-glow), inset 0 0 20px var(--green-dark);
+    
+    width: 100vw;
+    height: calc(100vh - 46px); 
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    
+    overflow-y: auto; 
+    position: relative;
+    animation: crt-flicker 0.2s infinite;
+    
+    transform: perspective(1000px) rotateX(0.5deg) scale(0.99);
+    border-radius: 12px;
+}
+
+.container::-webkit-scrollbar { width: 8px; }
+.container::-webkit-scrollbar-track { background: var(--bg-terminal); border-left: 1px dashed var(--green-pip); }
+.container::-webkit-scrollbar-thumb { background: var(--green-dark); border: 1px solid var(--green-pip); }
+
+h1 { font-size: 2.1rem; font-weight: bold; margin-top: 0; color: var(--green-pip); text-transform: uppercase; text-shadow: 0 0 10px var(--green-pip); }
+.titulo-modo { color: var(--green-pip); font-size: 1.6rem; text-shadow: 0 0 12px var(--green-pip); }
+.badge { background-color: var(--green-pip); color: var(--bg-terminal); font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; }
+.subtitulo, .subtitulo-modo { color: rgba(0, 255, 102, 0.6); font-size: 0.85rem; margin-bottom: 25px; text-transform: uppercase;}
+
+.record-panel, .control-velocidad {
+    background-color: rgba(0, 34, 8, 0.5); 
+    padding: 12px; 
+    border-radius: 4px; 
+    margin-bottom: 15px; 
+    font-size: 0.9rem;
+    border: 1px solid var(--green-pip); 
+    text-align: left; 
+    box-shadow: inset 0 0 8px rgba(0, 255, 102, 0.15);
+}
+.control-velocidad { display: flex; justify-content: space-between; align-items: center; }
+.resaltado { font-weight: bold; color: #fff; text-shadow: 0 0 10px var(--green-pip); }
+
+input[type="number"] {
+    width: 65px; 
+    padding: 5px; 
+    font-size: 1rem; 
+    border: 1px solid var(--green-pip);
+    background-color: #000; 
+    color: var(--green-pip); 
+    font-family: monospace; 
+    text-align: center;
+    box-shadow: 0 0 5px var(--green-glow);
+}
+
+/* ==========================================================================
+   INTERRUPTORES (SWITCHES) MECÁNICOS MILITARES
+   ========================================================================== */
+.panel-opciones { 
+    background-color: rgba(0, 34, 8, 0.2); 
+    border: 1px solid var(--green-pip); 
+    border-radius: 4px; 
+    padding: 12px; 
+    margin-bottom: 20px; 
+}
+.panel-opciones h3 { margin: 0 0 12px 0; font-size: 0.8rem; color: var(--green-pip); letter-spacing: 1.5px; text-align: center; text-transform: uppercase; }
+.grid-opciones { display: flex; flex-direction: column; gap: 10px; }
+.opcion-switch { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; text-transform: uppercase; }
+
+.switch { position: relative; display: inline-block; width: 42px; height: 22px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--green-dark); border: 1px solid var(--green-pip); transition: .15s; border-radius: 2px; }
+.slider:before { position: absolute; content: ""; height: 14px; width: 14px; left: 3px; bottom: 3px; background-color: var(--green-pip); transition: .15s; border-radius: 1px; }
+input:checked + .slider { background-color: rgba(0, 255, 102, 0.3); }
+input:checked + .slider:before { transform: translateX(20px); box-shadow: 0 0 6px var(--green-pip); }
+input:disabled + .slider { opacity: 0.15; }
+
+/* ==========================================================================
+   BOTONES ESTILO TERMINAL DE COMANDOS ROBCO
+   ========================================================================== */
+button {
+    background-color: transparent; 
+    color: var(--green-pip); 
+    border: 2px solid var(--green-pip);
+    padding: 12px 20px; 
+    font-size: 1.05rem; 
+    font-weight: bold; 
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase; 
+    text-shadow: 0 0 5px var(--green-pip); 
+    transition: all 0.1s steps(3); 
+    margin-top: 5px;
+    box-shadow: none;
+    cursor: pointer;
+}
+button:hover:not(:disabled) { 
+    background-color: var(--green-pip); 
+    color: var(--bg-terminal); 
+    text-shadow: none; 
+    box-shadow: 0 0 12px var(--green-pip); 
+}
+button:disabled { border-color: #004411; color: #004411; text-shadow: none; cursor: not-allowed; }
+
+.btn-peligro { border-color: #ff3b3b; color: #ff3b3b; text-shadow: 0 0 5px #ff3b3b; }
+.btn-peligro:hover:not(:disabled) { background-color: #ff3b3b; color: #000; box-shadow: 0 0 12px #ff3b3b; }
+
+/* ==========================================================================
+   PANTALLA FLASH CRT (SEÑALES Y FLUJO ARCADE)
+   ========================================================================== */
+.zona-arcade-layout {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: stretch; /* Hace que ambos contenedores tengan la misma altura */
+    gap: 20px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.pantalla-flash { 
+    flex: 1; /* Se expande proporcionalmente */
+    height: 220px; 
+    background-color: #010502; 
+    border: 2px solid var(--green-pip); 
+    border-radius: 4px; 
+    overflow: hidden; 
+    transition: all 0.05s ease; 
+}
+.contador { font-size: 3rem; font-weight: bold; color: var(--green-pip); line-height: 220px; text-shadow: 0 0 12px var(--green-pip); }
+.flecha { font-size: 7.5rem; font-weight: bold; color: var(--green-pip); line-height: 220px; text-shadow: 0 0 18px var(--green-pip); animation: pop 0.1s ease-out; }
+
+.flash-arriba { background-color: rgba(0, 255, 102, 0.15) !important; box-shadow: inset 0 0 25px rgba(0, 255, 102, 0.3); }
+.flash-abajo { background-color: rgba(0, 255, 102, 0.3) !important; box-shadow: inset 0 0 35px rgba(0, 255, 102, 0.5); }
+.flash-izquierda { background-color: rgba(0, 255, 102, 0.06) !important; box-shadow: inset 0 0 15px rgba(0, 255, 102, 0.2); }
+.flash-derecha { background-color: rgba(0, 255, 102, 0.4) !important; box-shadow: inset 0 0 45px rgba(0, 255, 102, 0.6); }
+.flash-finta { background-color: #000 !important; border-color: #fff !important; }
+.flash-finta .flecha { color: #fff !important; text-shadow: 0 0 15px #fff; }
+
+@keyframes ruido-estatica {
+    0% { background-color: rgba(0, 40, 10, 0.4); }
+    50% { background-color: rgba(0, 15, 3, 0.7); }
+    100% { background-color: rgba(0, 50, 12, 0.5); }
+}
+.flash-estatica { animation: ruido-estatica 0.08s infinite !important; border-color: #00ff66 !important; }
+.flash-estatica .flecha { opacity: 0.15; text-shadow: none; }
+
+@keyframes pop { 0% { transform: scale(0.85); } 100% { transform: scale(1); } }
+
+/* ==========================================================================
+   MONITOR DE DAÑO (VAULT BOY BIOMÉTRICO)
+   ========================================================================== */
+.monitor-salud-bunker {
+    flex: 0 0 240px; /* Evita que el recuadro del personaje colapse o cambie de tamaño */
+    border: 2px dashed var(--green-pip);
+    padding: 15px;
+    background: rgba(0, 20, 0, 0.4);
+    font-family: 'Courier New', Courier, monospace;
+    text-align: left;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.ascii-personaje {
+    font-size: 18px;
+    line-height: 1.3;
+    color: var(--green-pip);
+    text-shadow: 0 0 8px var(--green-glow);
+    margin: auto 0;
+    text-align: center;
+    white-space: pre; /* Respeta los saltos de línea y espacios del muñeco */
+}
+
+.alerta-mutilacion {
+    font-size: 11px;
+    color: var(--green-pip);
+    text-transform: uppercase;
+    border-top: 1px solid var(--green-pip);
+    padding-top: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.flash-mutilacion { animation: herida-critica 0.3s steps(2) 2; }
+@keyframes herida-critica {
+    0% { background-color: rgba(255, 0, 0, 0.2); color: #ff3333; border-color: #ff3333; }
+    100% { background-color: transparent; }
+}
+
+/* ==========================================================================
+   VENTANA EMERGENTE INTERNA (MODAL REPORTE)
+   ========================================================================== */
+#pipboy-modal {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(5, 17, 7, 0.95); 
+    backdrop-filter: blur(4px);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+    box-sizing: border-box;
+    padding: 20px;
+}
+.modal-oculto { display: none !important; }
+.modal-contenido {
+    width: 100%;
+    max-width: 450px;
+    border: 2px solid var(--green-pip);
+    background-color: var(--bg-terminal);
+    padding: 25px 20px;
+    box-shadow: 0 0 20px var(--green-glow);
+    text-align: center;
+}
+.modal-contenido h2 { font-size: 1.3rem; color: var(--green-pip); margin-top: 0; text-shadow: 0 0 8px var(--green-pip); }
+.modal-contenido p { font-size: 0.95rem; color: var(--green-pip); line-height: 1.4; margin-bottom: 20px; text-transform: uppercase; }
+
+#modal-entrada-zona { margin-bottom: 20px; background-color: rgba(0, 34, 8, 0.5); padding: 10px; border: 1px solid var(--green-pip); }
+#modal-entrada-zona label { font-size: 0.85rem; margin-right: 10px; }
+.modal-botones button { width: auto; padding: 10px 25px; font-size: 1rem; }
+
+/* ==========================================================================
+   SISTEMA DE RADIO DEL YERMO
+   ========================================================================== */
+.radio-display {
+    background-color: rgba(0, 34, 8, 0.6);
+    border: 2px dashed var(--green-pip);
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 4px;
+    box-shadow: inset 0 0 15px rgba(0, 255, 102, 0.2);
+}
+#radio-dial { font-size: 2.2rem; font-weight: bold; text-shadow: 0 0 10px var(--green-pip); letter-spacing: 2px; }
+#radio-estacion { font-size: 0.85rem; margin: 8px 0 0 0; text-transform: uppercase; color: rgba(0, 255, 102, 0.8); }
+.radio-onda-box { height: 30px; border-bottom: 1px solid rgba(0, 255, 102, 0.3); margin-top: 15px; position: relative; overflow: hidden; }
+.linea-onda { width: 100%; height: 100%; background: linear-gradient(90deg, transparent 0%, var(--green-pip) 50%, transparent 100%); opacity: 0.3; position: absolute; bottom: 0; }
+.onda-activa .linea-onda { animation: escanear-onda 0.1s infinite linear; height: 3px; background: var(--green-pip); box-shadow: 0 0 8px var(--green-pip); }
+
+@keyframes escanear-onda {
+    0% { transform: translateY(-5px); opacity: 0.4; }
+    50% { transform: translateY(5px); opacity: 0.8; }
+    100% { transform: translateY(-5px); opacity: 0.4; }
+}
+
+.lista-emisoras { display: flex; flex-direction: column; gap: 12px; }
+.btn-emisora { width: 100%; font-size: 0.95rem; padding: 10px; text-align: left; margin-top: 0; }
